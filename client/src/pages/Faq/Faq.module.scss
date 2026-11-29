@@ -24,6 +24,27 @@
           .headerDesc {
             color: rgb(57, 57, 57);
           }
+          .searchBox {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            gap: 10px;
+            box-shadow:
+              0 2px 5px rgba(0, 0, 0, 0.04),
+              0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #16a34a;
+            background: white;
+            padding: 0 10px;
+            border-radius: 14px;
+            input {
+              outline: none;
+              border: none;
+              width: 100%;
+              background: inherit;
+              padding: 15px;
+              padding-left: 0px;
+            }
+          }
         }
         .headerImg {
           max-width: 500px;

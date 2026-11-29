@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import styles from "./Faq.module.scss";
 import { FintrackFaq, FintrackLetter } from "../../assets/images";
-import { ChevronDown, ChevronUp, Headset, Mail } from "lucide-react";
+import { ChevronDown, ChevronUp, Headset, Mail, Search } from "lucide-react";
 import {
   faqCategoryCounts,
   faqData,
@@ -14,7 +14,7 @@ const Faq = () => {
   const [selectedLabel, setSelectedLabel] = useState<FAQFilter>("all");
   const [showingData, setShowingData] = useState<FAQItem[]>(faqData);
   const [openQuestion, setOpenQuestion] = useState<string | null>(null);
-  console.log(showingData);
+  const [query, setQuery] = useState<string>("");
 
   return (
     <section className={styles.faqSec}>
@@ -33,6 +33,29 @@ const Faq = () => {
                 Find clear answers to common questions about FinTrack, its
                 features and how to get the most out of it.
               </p>
+              <form
+                onSubmit={(e) => e.preventDefault()}
+                className={styles.searchBox}
+              >
+                <Search size={20} />
+                <input
+                  type="search"
+                  placeholder='Search for a question, e.g. "budget", "transactions", "account" ...'
+                  value={query}
+                  onChange={(e) => {
+                    const inputValue = e.target.value.toLowerCase();
+                    setSelectedLabel("all");
+                    setQuery(e.target.value);
+                    setShowingData(
+                      faqData.filter(
+                        (elm) =>
+                          elm.question.toLowerCase().includes(inputValue) ||
+                          elm.answer.toLowerCase().includes(inputValue),
+                      ),
+                    );
+                  }}
+                />
+              </form>
             </div>
             <img
               src={FintrackFaq}
@@ -74,6 +97,8 @@ const Faq = () => {
                             elm.id === "all" ? each : each.category === elm.id,
                           ),
                         );
+                        setOpenQuestion(null);
+                        setQuery("");
                       }}
                     >
                       <Icon size={20} />
