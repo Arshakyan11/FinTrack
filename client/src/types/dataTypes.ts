@@ -8,6 +8,8 @@ export type FAQCategory =
   | "security"
   | "general";
 
+export type FAQFilter = FAQCategory | "all";
+
 export interface FAQItem {
   id: string;
   question: string;
@@ -15,3 +17,10 @@ export interface FAQItem {
   category: FAQCategory;
   icon: LucideIcon;
 }
+
+// export interface FAQLabel {
+//   id: string;
+//   label: string;
+//   icon: LucideIcon;
+//   count: number;
+// }

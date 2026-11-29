@@ -30,35 +30,178 @@
           width: 100%;
         }
       }
-      .supportItems {
-        display: grid;
-        padding: 30px;
-        gap: 30px;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        border-bottom: 1px solid gray;
-        .eachItem {
-          @include disFlex(15px);
-          align-items: flex-start;
-          span {
-            @include disFlex();
-            background: #e7fce6;
-            width: 60px;
-            height: 60px;
-            border-radius: 20px;
+      .faqMainContent {
+        max-width: 1400px;
+        margin: auto;
+        .supportItems {
+          display: grid;
+          padding: 30px;
+          gap: 30px;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          border-bottom: 1px solid gray;
+          .eachItem {
+            @include disFlex(15px);
+            align-items: flex-start;
+            span {
+              @include disFlex();
+              background: #e7fce6;
+              width: 60px;
+              height: 60px;
+              border-radius: 20px;
+            }
+            .eachItemTextBox {
+              @include displayFlex_col(5px);
+              padding-top: 2px;
+              .textTitle {
+                font-weight: bold;
+              }
+              .textDesc {
+                color: rgb(57, 57, 57);
+                font-size: 13px;
+              }
+            }
+            &:not(:last-child) {
+              border-right: 1px solid gray;
+            }
           }
-          .eachItemTextBox {
-            @include displayFlex_col(5px);
-            padding-top: 2px;
-            .textTitle {
+        }
+        .questions {
+          @include displayFlex_col(25px);
+          padding: 20px;
+          max-width: 1400px;
+          margin: auto;
+          .options {
+            @include disFlex(5px);
+            justify-content: space-evenly;
+            padding: 10px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow:
+              0 2px 6px rgba(0, 0, 0, 0.04),
+              0 4px 15px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f0f0f0;
+            li {
+              @include disFlex(5px);
+              cursor: pointer;
+              font-size: 14px;
               font-weight: bold;
-            }
-            .textDesc {
-              color: rgb(57, 57, 57);
-              font-size: 13px;
+              svg {
+                color: #16a34a;
+              }
+              &.activeLabel {
+                background: linear-gradient(
+                  135deg,
+                  #05a247 0%,
+                  #008c39 50%,
+                  #00752f 100%
+                );
+                padding: 10px;
+                color: white;
+                border-radius: 12px;
+                svg {
+                  color: white !important;
+                }
+              }
             }
           }
-          &:not(:last-child) {
-            border-right: 1px solid gray;
+          .questionBox {
+            @include displayFlex_col(10px);
+            .eachQuest {
+              @include displayFlex_col(5px);
+              border: 1px solid gray;
+              border-radius: 10px;
+              padding: 8px;
+              &:hover {
+                background: #e7fce6;
+              }
+              button {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+                min-height: 30px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                font-weight: bold;
+
+                .eachQuestBox {
+                  @include disFlex(5px);
+                }
+              }
+              .questText {
+                .questTitle {
+                  font-weight: bold;
+                }
+                .questAnswer {
+                  color: rgb(57, 57, 57);
+                  border-top: 1px solid #e5e7eb;
+                  font-size: 13px;
+                  padding: 15px 0px;
+                }
+              }
+            }
+            .activeStyle {
+              background: #e7fce6;
+            }
+          }
+        }
+        .support {
+          min-height: 128px;
+          margin: 30px 20px;
+          padding: 15px 28px;
+          display: flex;
+          align-items: center;
+          gap: 42px;
+          background: #ebf9f5;
+          border-radius: 22px;
+          .supportImage {
+            flex: 0 0 280px;
+            height: 96px;
+            @include disFlex(5px);
+            border-right: 1px solid #16a34a;
+            img {
+              width: 210px;
+              height: 110px;
+              object-fit: contain;
+            }
+          }
+          .supportTextBox {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            .supportText {
+              @include displayFlex_col(5px);
+              p {
+                font-weight: bold;
+                font-size: 24px;
+              }
+              span {
+                color: rgb(57, 57, 57);
+                font-size: 13px;
+              }
+            }
+            a {
+              @include disFlex(8px);
+              min-width: 230px;
+              max-width: 400px;
+              min-height: 46px;
+              width: 100%;
+              background: linear-gradient(
+                135deg,
+                #05a247 0%,
+                #008c39 50%,
+                #00752f 100%
+              );
+              padding: 14px 20px;
+              color: white;
+              border-radius: 12px;
+              white-space: nowrap;
+            }
           }
         }
       }

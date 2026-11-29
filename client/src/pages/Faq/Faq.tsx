@@ -1,9 +1,21 @@
-import React from "react";
+import { useState } from "react";
 import styles from "./Faq.module.scss";
-import { FintrackFaq } from "../../assets/images";
-import { Headset } from "lucide-react";
-import { supportHighlightsData } from "../../data/manyData";
+import { FintrackFaq, FintrackLetter } from "../../assets/images";
+import { ChevronDown, ChevronUp, Headset, Mail } from "lucide-react";
+import {
+  faqCategoryCounts,
+  faqData,
+  supportHighlightsData,
+} from "../../data/manyData";
+import type { FAQFilter, FAQItem } from "../../types/dataTypes";
+import { Link } from "react-router";
+import { ROUTES } from "../../routes/Route";
 const Faq = () => {
+  const [selectedLabel, setSelectedLabel] = useState<FAQFilter>("all");
+  const [showingData, setShowingData] = useState<FAQItem[]>(faqData);
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
+  console.log(showingData);
+
   return (
     <section className={styles.faqSec}>
       <div className={styles.container}>
@@ -28,21 +40,109 @@ const Faq = () => {
               className={styles.headerImg}
             />
           </div>
-          <div className={styles.supportItems}>
-            {supportHighlightsData.map((each) => {
-              const Icon = each.icon;
-              return (
-                <div key={each.id} className={styles.eachItem}>
-                  <span>
-                    <Icon color="#16a34a" size={30} />
-                  </span>
-                  <div className={styles.eachItemTextBox}>
-                    <p className={styles.textTitle}>{each.title}</p>
-                    <p className={styles.textDesc}>{each.description}</p>
+          <div className={styles.faqMainContent}>
+            <div className={styles.supportItems}>
+              {supportHighlightsData.map((each) => {
+                const Icon = each.icon;
+                return (
+                  <div key={each.id} className={styles.eachItem}>
+                    <span>
+                      <Icon color="#16a34a" size={30} />
+                    </span>
+                    <div className={styles.eachItemTextBox}>
+                      <p className={styles.textTitle}>{each.title}</p>
+                      <p className={styles.textDesc}>{each.description}</p>
+                    </div>
                   </div>
+                );
+              })}
+            </div>
+            <div className={styles.questions}>
+              <ul className={styles.options}>
+                {faqCategoryCounts.map((elm) => {
+                  const Icon = elm.icon;
+                  return (
+                    <li
+                      key={elm.id}
+                      className={
+                        selectedLabel === elm.id ? styles.activeLabel : ""
+                      }
+                      onClick={() => {
+                        setSelectedLabel(elm.id);
+                        setShowingData(
+                          faqData.filter((each) =>
+                            elm.id === "all" ? each : each.category === elm.id,
+                          ),
+                        );
+                      }}
+                    >
+                      <Icon size={20} />
+                      <span>{elm.label}</span>
+                      <span>({elm.count})</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className={styles.questionBox}>
+                {showingData.map((elm) => {
+                  const Icon = elm.icon;
+                  const isOpen = openQuestion === elm.id;
+                  return (
+                    <div
+                      key={elm.id}
+                      className={`${styles.eachQuest} ${isOpen ? styles.activeStyle : ""}`}
+                    >
+                      <button
+                        type="button"
+                        className={styles.questBtn}
+                        onClick={() => setOpenQuestion(isOpen ? null : elm.id)}
+                      >
+                        <div className={styles.eachQuestBox}>
+                          <Icon color="#16a34a" size={20} />
+                          <span className={styles.questTitle}>
+                            {elm.question}
+                          </span>
+                        </div>
+                        {isOpen ? (
+                          <ChevronUp
+                            color="#16a34a"
+                            className={styles.chevron}
+                          />
+                        ) : (
+                          <ChevronDown
+                            color="#16a34a"
+                            className={styles.chevron}
+                          />
+                        )}
+                      </button>
+                      {isOpen && (
+                        <div className={styles.questText}>
+                          <p className={styles.questAnswer}>{elm.answer}</p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            <div className={styles.support}>
+              <div className={styles.supportImage}>
+                <img src={FintrackLetter} alt="Support letter illustration" />
+              </div>
+              <div className={styles.supportTextBox}>
+                <div className={styles.supportText}>
+                  <p>Still need help?</p>
+                  <span>
+                    Can't find the answer you're looking for? Our support team
+                    is here to help you.
+                  </span>
                 </div>
-              );
-            })}
+                <Link to={ROUTES.HOME}>
+                  <Mail color="white" />
+                  <span>Contact Support</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </div>
