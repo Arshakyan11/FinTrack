@@ -437,15 +437,6 @@ export const faqCategories = [
   },
 ] as const;
 
-// Automatically calculate category counts
-export const faqCategoryCounts = faqCategories.map((category) => ({
-  ...category,
-  count:
-    category.id === "all"
-      ? faqData.length
-      : faqData.filter((item) => item.category === category.id).length,
-}));
-
 export const supportHighlightsData = [
   {
     id: 1,

@@ -158,8 +158,43 @@
                 .questAnswer {
                   color: rgb(57, 57, 57);
                   border-top: 1px solid #e5e7eb;
-                  font-size: 13px;
                   padding: 15px 0px;
+                }
+              }
+            }
+            .notFound {
+              @include displayFlex_col(15px);
+              background: #f4fbf6;
+              border: 1px solid #dcefe3;
+              border-radius: 16px;
+              padding: 40px 20px;
+              box-shadow: 0 2px 8px rgba(16, 148, 80, 0.04);
+              align-items: center;
+              svg {
+                @include mainTitleStyles();
+                border-radius: 50%;
+              }
+              h3 {
+                font-size: 21px;
+              }
+              p {
+                color: rgb(57, 57, 57);
+                span {
+                  color: #dc2626;
+                }
+              }
+              .emptyActions {
+                @include displayFlex_col(15px);
+                button {
+                  max-width: 300px;
+                  padding: 14px 20px;
+                  border: none;
+                  @include buttonStyles();
+                  cursor: pointer;
+                }
+                .browseAll {
+                  font-size: 15px;
+                  @include mainTitleStyles();
                 }
               }
             }
@@ -211,17 +246,9 @@
               min-width: 230px;
               max-width: 400px;
               min-height: 46px;
-              width: 100%;
-              background: linear-gradient(
-                135deg,
-                #05a247 0%,
-                #008c39 50%,
-                #00752f 100%
-              );
               padding: 14px 20px;
-              color: white;
-              border-radius: 12px;
-              white-space: nowrap;
+              padding: 14px 20px;
+              @include buttonStyles();
             }
           }
         }

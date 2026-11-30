@@ -1,20 +1,63 @@
 import { useMemo, useState } from "react";
 import styles from "./Faq.module.scss";
 import { FintrackFaq, FintrackLetter } from "../../assets/images";
-import { ChevronDown, ChevronUp, Headset, Mail, Search } from "lucide-react";
 import {
-  faqCategoryCounts,
+  ChevronDown,
+  ChevronUp,
+  Headset,
+  Mail,
+  Search,
+  SearchX,
+} from "lucide-react";
+import {
+  faqCategories,
   faqData,
   supportHighlightsData,
 } from "../../data/manyData";
-import type { FAQFilter, FAQItem } from "../../types/dataTypes";
+import type { FAQFilter } from "../../types/dataTypes";
 import { Link } from "react-router";
 import { ROUTES } from "../../routes/Route";
 const Faq = () => {
   const [selectedLabel, setSelectedLabel] = useState<FAQFilter>("all");
-  const [showingData, setShowingData] = useState<FAQItem[]>(faqData);
   const [openQuestion, setOpenQuestion] = useState<string | null>(null);
   const [query, setQuery] = useState<string>("");
+
+  const matchingQuestions = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    return faqData.filter(
+      (item) =>
+        item.question.toLowerCase().includes(normalizedQuery) ||
+        item.answer.toLowerCase().includes(normalizedQuery),
+    );
+  }, [query]);
+
+  const filteredData = useMemo(() => {
+    return matchingQuestions.filter(
+      (item) => selectedLabel === "all" || item.category === selectedLabel,
+    );
+  }, [matchingQuestions, selectedLabel]);
+
+  const dynamicCategoryCounts = useMemo(() => {
+    return faqCategories.map((category) => ({
+      ...category,
+      count:
+        category.id === "all"
+          ? matchingQuestions.length
+          : matchingQuestions.filter((item) => item.category === category.id)
+              .length,
+    }));
+  }, [matchingQuestions]);
+
+  const hasSearchQuery = query.trim().length > 0;
+  const hasSelectedCategory = selectedLabel !== "all";
+  const selectedCategory = faqCategories.find(
+    (category) => category.id === selectedLabel,
+  );
+  const emptyStateTitle =
+    matchingQuestions.length === 0
+      ? "No matching questions found"
+      : `No questions in ${selectedCategory?.label} match your search`;
 
   return (
     <section className={styles.faqSec}>
@@ -43,16 +86,8 @@ const Faq = () => {
                   placeholder='Search for a question, e.g. "budget", "transactions", "account" ...'
                   value={query}
                   onChange={(e) => {
-                    const inputValue = e.target.value.toLowerCase();
-                    setSelectedLabel("all");
                     setQuery(e.target.value);
-                    setShowingData(
-                      faqData.filter(
-                        (elm) =>
-                          elm.question.toLowerCase().includes(inputValue) ||
-                          elm.answer.toLowerCase().includes(inputValue),
-                      ),
-                    );
+                    setOpenQuestion(null);
                   }}
                 />
               </form>
@@ -82,7 +117,7 @@ const Faq = () => {
             </div>
             <div className={styles.questions}>
               <ul className={styles.options}>
-                {faqCategoryCounts.map((elm) => {
+                {dynamicCategoryCounts.map((elm) => {
                   const Icon = elm.icon;
                   return (
                     <li
@@ -92,13 +127,7 @@ const Faq = () => {
                       }
                       onClick={() => {
                         setSelectedLabel(elm.id);
-                        setShowingData(
-                          faqData.filter((each) =>
-                            elm.id === "all" ? each : each.category === elm.id,
-                          ),
-                        );
                         setOpenQuestion(null);
-                        setQuery("");
                       }}
                     >
                       <Icon size={20} />
@@ -109,7 +138,7 @@ const Faq = () => {
                 })}
               </ul>
               <div className={styles.questionBox}>
-                {showingData.map((elm) => {
+                {filteredData.map((elm) => {
                   const Icon = elm.icon;
                   const isOpen = openQuestion === elm.id;
                   return (
@@ -148,6 +177,61 @@ const Faq = () => {
                     </div>
                   );
                 })}
+                {hasSearchQuery && filteredData.length === 0 && (
+                  <div className={styles.notFound}>
+                    <SearchX size={65} color="#16a34a" />
+
+                    <h3>{emptyStateTitle}</h3>
+
+                    <p className={styles.emptyDescription}>
+                      {matchingQuestions.length === 0 ? (
+                        <>
+                          We couldn't find any questions matching "
+                          <span className={styles.searchTerm}>
+                            {query.trim()}
+                          </span>
+                          ". Try another keyword or clear your search.
+                        </>
+                      ) : (
+                        <>
+                          We found questions matching "
+                          <span className={styles.searchTerm}>
+                            {query.trim()}
+                          </span>
+                          ", but none belong to {selectedCategory?.label}. Try
+                          another keyword or select a different category.
+                        </>
+                      )}
+                    </p>
+
+                    <div className={styles.emptyActions}>
+                      <button
+                        className={styles.clearSearch}
+                        type="button"
+                        onClick={() => {
+                          setQuery("");
+                          setOpenQuestion(null);
+                        }}
+                      >
+                        Clear Search
+                      </button>
+
+                      {hasSelectedCategory && (
+                        <button
+                          className={styles.browseAll}
+                          type="button"
+                          onClick={() => {
+                            setSelectedLabel("all");
+                            setQuery("");
+                            setOpenQuestion(null);
+                          }}
+                        >
+                          Browse All Questions
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
             <div className={styles.support}>

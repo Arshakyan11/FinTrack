@@ -65,3 +65,10 @@
     color: #109450;
   }
 }
+
+@mixin buttonStyles {
+  background: linear-gradient(135deg, #05a247 0%, #008c39 50%, #00752f 100%);
+  color: white;
+  border-radius: 12px;
+  white-space: nowrap;
+}
