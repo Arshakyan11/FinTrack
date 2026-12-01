@@ -1,0 +1,106 @@
+@use "../../styles/globalIndex.scss" as *;
+
+footer {
+  width: 100%;
+  background-color: #ffffff;
+  background-image: url("../../assets/footerBackground.webp");
+  background-position: center bottom;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  .container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 40px;
+    min-height: 400px;
+    .topSection {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 40px;
+      .projectDesc {
+        @include displayFlex_col(10px);
+        align-items: flex-start;
+        width: 400px;
+        p {
+          color: rgb(57, 57, 57);
+        }
+        .links {
+          @include disFlex(10px);
+        }
+        a {
+          @include disFlex(5px);
+          border-radius: 8px;
+          width: 44px;
+          height: 44px;
+          background: #f1f3f3;
+        }
+      }
+      .footerColumn {
+        @include displayFlex_col(10px);
+
+        ul {
+          @include displayFlex_col(5px);
+          li {
+            font-size: 13px;
+          }
+        }
+      }
+      .notification {
+        @include displayFlex_col(10px);
+        align-items: center;
+        background: #f2fcf6;
+        padding: 20px;
+        border-radius: 20px;
+        .notifTopBox {
+          @include disFlex(5px);
+          align-items: center;
+          gap: 20px;
+          width: 300px;
+          .mailIcon {
+            background: #ccf2da;
+            padding: 10px;
+            border-radius: 12px;
+            svg {
+              color: #089b23;
+            }
+          }
+          p {
+            font-weight: bold;
+          }
+          span {
+            color: rgb(57, 57, 57);
+            font-size: 13px;
+          }
+        }
+        form {
+          display: flex;
+          gap: 10px;
+          width: 100%;
+          input {
+            padding: 10px;
+            outline: none;
+            border-radius: 10px;
+            width: 100%;
+          }
+          button {
+            @include buttonStyles();
+            width: 70px;
+            height: 50px;
+            border: none;
+          }
+        }
+      }
+      border-bottom: 1px solid gray;
+    }
+    .bottomSection {
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      padding: 20px 0;
+      color: rgb(57, 57, 57);
+      .bottomFooterText {
+        @include disFlex(5px);
+      }
+    }
+  }
+}
