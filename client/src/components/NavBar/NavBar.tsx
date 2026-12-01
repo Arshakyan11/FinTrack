@@ -12,6 +12,8 @@ const NavBar = () => {
           </div>
           <div className="nav_middle">
             <NavLink to={ROUTES.HOME}>Home</NavLink>
+            <Link to={`${ROUTES.HOME}#features`}>Features</Link>
+            <Link to={`${ROUTES.HOME}#how-it-works`}>How it Works</Link>
             <NavLink to={ROUTES.DASHBOARD}>Dashboard</NavLink>
             <NavLink to={ROUTES.FAQ}>FAQ</NavLink>
           </div>

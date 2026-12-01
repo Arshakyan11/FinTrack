@@ -41,16 +41,10 @@
               text-align: center;
               padding: 10px 15px;
               border-radius: 10px;
-              &.buttonGetStarted {
-                color: white;
-                background: #038945;
-                max-width: 230px;
-              }
-              &.buttonExploreFeatures {
-                max-width: 200px;
-                background: white;
-                border: 1px solid gray;
-              }
+              font-weight: bold;
+              color: white;
+              background: #038945;
+              max-width: 230px;
             }
           }
           .header_skiils {

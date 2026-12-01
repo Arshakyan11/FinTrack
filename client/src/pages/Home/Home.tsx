@@ -1,5 +1,5 @@
 import styles from "./Home.module.scss";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { ROUTES } from "../../routes/Route";
 import {
   FintrackDashImg,
@@ -16,9 +16,21 @@ import {
   heroHighlightsData,
 } from "../../data/manyData";
 import { Check, ChevronDown, ChevronUp, MoveRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 const Home = () => {
   const [activeFaq, setActiveFaq] = useState<string | null>(null);
+
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const element = document.getElementById(decodeURIComponent(hash.slice(1)));
+    element?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [pathname, hash]);
+  console.log(hash);
+
   return (
     <section className={styles.homeSec}>
       <div className={styles.container}>
@@ -45,12 +57,6 @@ const Home = () => {
                 >
                   Get Started Free →
                 </Link>
-                <Link
-                  to={ROUTES.REGISTRATION}
-                  className={styles.buttonExploreFeatures}
-                >
-                  Explore Features
-                </Link>
               </div>
               <ul className={styles.header_skiils}>
                 {heroHighlightsData.map((each) => (
@@ -70,7 +76,7 @@ const Home = () => {
               />
             </div>
           </div>
-          <div className={styles.features}>
+          <div className={styles.features} id="features">
             <div className={styles.featuresTitles}>
               <p className={styles.titleTop}>Features</p>
               <p className={styles.titleMiddle}>
@@ -98,7 +104,7 @@ const Home = () => {
               })}
             </div>
           </div>
-          <div className={styles.steps}>
+          <div className={styles.steps} id="how-it-works">
             <div className={styles.stepsInfo}>
               <img src={FintrackStepsImg} alt="steps" />
               <div className={styles.stepsInfoText}>
