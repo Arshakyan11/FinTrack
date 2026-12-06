@@ -1,32 +1,34 @@
-import express, { type ErrorRequestHandler, type NextFunction } from "express";
+import express, { type ErrorRequestHandler } from "express";
 import dotenv from "dotenv";
+import AuthRoute from "./src/routes/auth.route.js";
 dotenv.config();
 const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-app.get("/", (req, res) => {
+app.use(AuthRoute);
+
+app.use("/", (req, res) => {
   res
     .status(200)
-    .json({ status: "Running", message: "FinTrack API is running" });
+    .json({ status: "running", message: "FinTrack API is running" });
 });
 
-const errorHanlder: ErrorRequestHandler = (err, req, res, next) => {
+const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   const status = typeof err.status === "number" ? err.status : 500;
   return res.status(status).json({
-    message: err instanceof Error ? err.message : "Something Wrong !!",
+    message: err instanceof Error ? err.message : "Something Went Wrong!!!",
   });
 };
 
-app.use(errorHanlder);
+app.use(errorHandler);
 
 const runServer = () => {
   const PORT = Number(process.env.PORT) || 8000;
   const HOST = "localhost";
   app.listen(PORT, HOST, () => {
-    console.log(`SERVER IS CONNECTED SUCCESSFULLY \n http://${HOST}:${PORT}`);
+    console.log(`SERVER CONNECTED SUCCESSFULLY http://${HOST}:${PORT}`);
   });
 };
-
 runServer();
