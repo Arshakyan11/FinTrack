@@ -7,14 +7,15 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-app.use(AuthRoute);
-
-app.use("/", (req, res) => {
+app.get("/", (req, res) => {
   res
     .status(200)
     .json({ status: "running", message: "FinTrack API is running" });
 });
 
+app.use("/auth", AuthRoute);
+
+//
 const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   const status = typeof err.status === "number" ? err.status : 500;
   return res.status(status).json({
