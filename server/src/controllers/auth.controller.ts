@@ -7,8 +7,8 @@ export const registerUser = async (
   next: NextFunction,
 ) => {
   try {
-    const body = req.body;
-    const result = await registerService(body);
+    const data = req.body;
+    const result = await registerService(data);
     return res.status(201).json(result);
   } catch (error) {
     next(error);
@@ -21,8 +21,8 @@ export const loginUser = async (
   next: NextFunction,
 ) => {
   try {
-    const data = req.body;
-    const result = await loginService(data);
+    const body = req.body;
+    const result = await loginService(body);
     return res.status(200).json(result);
   } catch (error) {
     next(error);

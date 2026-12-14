@@ -1,17 +1,17 @@
 import { prisma } from "../lib/prisma.js";
 import type { LoginUserType, RegisterUserType } from "../types/auth.types.js";
-import bcrypt from "bcrypt";
 import { errorThrower } from "../utils/errorThrower.js";
+import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 export const registerService = async (data: RegisterUserType) => {
-  const checkUser = await prisma.user.findFirst({
+  const existingUser = await prisma.user.findUnique({
     where: { email: data.email },
   });
-  if (checkUser) {
-    throw errorThrower("User with this email already exists!");
+  if (existingUser) {
+    errorThrower("User with this email already exists!", 409);
   }
-  const securePassword = await bcrypt.hash(data.password, 10);
+  const securePassword = await bcrypt.hash(data.password, 12);
   await prisma.user.create({
     data: {
       username: data.username,
@@ -22,14 +22,13 @@ export const registerService = async (data: RegisterUserType) => {
 };
 
 export const loginService = async (data: LoginUserType) => {
-  const existingUser = await prisma.user.findFirst({
+  const checkUser = await prisma.user.findUnique({
     where: { email: data.email },
   });
-  if (!existingUser) {
+  if (!checkUser) {
     return errorThrower("Email or Password is wrong", 401);
   }
-  const isMatch = await bcrypt.compare(data.password, existingUser.password);
-
+  const isMatch = await bcrypt.compare(data.password, checkUser.password);
   if (!isMatch) {
     return errorThrower("Email or Password is wrong", 401);
   }
@@ -37,16 +36,10 @@ export const loginService = async (data: LoginUserType) => {
   if (!secret) {
     return errorThrower("JWT SECRET CODE IS MISSING IN BACKEND", 500);
   }
-  const token = jwt.sign({ id: existingUser.id }, secret, { expiresIn: "1h" });
-
-  const {
-    id: _,
-    password: _pass2419419_word19410,
-    ...cleanData
-  } = existingUser;
-
+  const token = jwt.sign({ id: checkUser.id }, secret, { expiresIn: "1h" });
+  const { id: _id, password: pass_1931r19q, ...cleanData } = checkUser;
   return {
-    userInfo: cleanData,
+    user: cleanData,
     token,
   };
 };
