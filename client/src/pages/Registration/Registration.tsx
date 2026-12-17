@@ -1,13 +1,20 @@
 import { useForm, useWatch } from "react-hook-form";
 import styles from "./Registration.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { registrationValidation } from "../../forms/registrationSchema";
+import {
+  registrationValidation,
+  type RegistrationFullType,
+} from "../../forms/registrationSchema";
 import FormInput from "../../components/FormInput/FormInput";
 import { fintrackRegister } from "../../assets/images";
 import SiteLogo from "../../components/SiteLogo/SiteLogo";
 import { useEffect } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { ROUTES } from "../../routes/Route";
+import { useAppDispatch } from "../../app/store";
+
+import { createUserData } from "../../helpers/createUserForm";
+import { notifyForSMth } from "../../helpers/notifyUser";
 const Registration = () => {
   const {
     register,
@@ -28,7 +35,14 @@ const Registration = () => {
     }
   }, [password, touchedFields.confirmPassword, trigger]);
 
-  const onsubmit = (data: any) => {};
+  const dispatch = useAppDispatch();
+  // const { seenPass, error } = useAppSelector(getAllRegistrationInfo);
+  const navigate = useNavigate();
+
+  const onsubmit = async (data: RegistrationFullType) => {
+    const { confirmPassword, ...cleanData } = data;
+    await createUserData(cleanData, dispatch, navigate);
+  };
   return (
     <div className={styles.reg}>
       <div className={styles.container}>
@@ -44,9 +58,9 @@ const Registration = () => {
             <form onSubmit={handleSubmit(onsubmit)}>
               <FormInput
                 label="Name"
-                placeholder="Enter Your FullName"
-                register={register("fullName")}
-                errors={errors.fullName}
+                placeholder="Enter Your Username"
+                register={register("username")}
+                errors={errors.username}
                 additionalClassName={styles.reg_eachInputSending}
               />
 

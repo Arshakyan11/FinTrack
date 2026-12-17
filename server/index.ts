@@ -1,11 +1,17 @@
 import express, { type ErrorRequestHandler } from "express";
 import dotenv from "dotenv";
 import AuthRoute from "./src/routes/auth.route.js";
+import cors from "cors";
 dotenv.config();
 const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use(
+  cors({
+    origin: process.env.FRONTEND_LINK,
+  }),
+);
 
 app.get("/", (req, res) => {
   res

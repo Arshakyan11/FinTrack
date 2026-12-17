@@ -3,7 +3,7 @@ import { forEmailValidation, forPasswordValidation } from "./global_schema";
 
 export const registrationValidation = z
   .object({
-    fullName: z
+    username: z
       .string()
       .trim()
       .min(2, "Full name must be at least 2 characters")
@@ -25,3 +25,5 @@ export const registrationValidation = z
       });
     }
   });
+
+export type RegistrationFullType = z.infer<typeof registrationValidation>;
