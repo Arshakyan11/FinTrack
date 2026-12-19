@@ -21,6 +21,25 @@
         @include displayFlex_col(10px);
         max-width: 550px;
         width: 100%;
+        .error {
+          @include displayFlex_col(10px);
+          padding: 14px 16px;
+          margin-bottom: 8px;
+          color: #991b1b;
+          background: #fff1f0;
+          border: 1px solid #fecaca;
+          border-left: 4px solid #dc4444;
+          border-radius: 10px;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 1.5;
+          box-shadow: 0 2px 8px rgba(127, 29, 29, 0.05);
+          .topSide {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+        }
         .left_titles {
           @include displayFlex_col(10px);
           .left_titles_mainTitle {

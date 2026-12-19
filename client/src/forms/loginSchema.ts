@@ -5,3 +5,5 @@ export const loginValidation = z.object({
   email: forEmailValidation,
   password: forPasswordValidation,
 });
+
+export type LoginFullType = z.infer<typeof loginValidation>;

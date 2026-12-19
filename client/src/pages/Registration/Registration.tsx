@@ -14,7 +14,7 @@ import { ROUTES } from "../../routes/Route";
 import { useAppDispatch } from "../../app/store";
 
 import { createUserData } from "../../helpers/createUserForm";
-import { notifyForSMth } from "../../helpers/notifyUser";
+
 const Registration = () => {
   const {
     register,

@@ -6,10 +6,12 @@ import {
 } from "react-redux";
 
 import RegistrationReducer from "../features/RegistrationSlice/RegistrationSlice";
+import LoginReducer from "../features/LoginSlice/LoginSlice";
 
 const store = configureStore({
   reducer: {
     registration: RegistrationReducer,
+    login: LoginReducer,
   },
 });
 
